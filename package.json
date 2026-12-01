@@ -1,0 +1,15 @@
+{
+  "name": "dragthancopy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shift+drag screen region OCR (kor+eng) to clipboard - Chrome MV3 extension (PaddleOCR via onnxruntime-web)",
+  "scripts": {
+    "fetch-vendor": "node scripts/fetch-vendor.mjs",
+    "test": "node --test tests/"
+  },
+  "devDependencies": {
+    "onnxruntime-node": "1.23.2",
+    "onnxruntime-web": "1.23.2"
+  }
+}
