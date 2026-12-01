@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Dragthancopy",
+  "version": "0.1.0",
+  "description": "Shift + 드래그한 화면 영역의 글자를 로컬 OCR(한국어+영어)로 인식해 클립보드에 바로 복사합니다.",
+  "permissions": ["offscreen", "clipboardWrite", "scripting", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content/toast.js", "src/content/selection.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}
